@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tiago Surfers — iPhone</title>
+<meta name="description" content="Jogue Tiago Surfers no iPhone. Adicione à Tela de Início e continue sua corrida.">
+<meta name="theme-color" content="#0e0820">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tiago Surfers — iPhone">
+<meta property="og:description" content="Corra nos trilhos, colete calabresas e desbloqueie 16 Tiagos no iPhone.">
+<meta property="og:image" content="https://kaka202l.github.io/Tiago-Surfers-iOS/assets/icon.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tiago Surfers">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Bangers&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="haz haz--thin" aria-hidden="true"></div>
+  <div class="top__in wrap">
+    <a class="brand" href="#topo" aria-label="Tiago Surfers — início">
+      <img src="assets/icon-192.png" alt="" width="40" height="40">
+      <span class="brand__t">TIAGO <em>SURFERS</em></span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#sobre">O jogo</a>
+      <a href="#personagens">Os Tiagos</a>
+      <a href="#instalar">Instalar</a>
+      <a href="#versoes">Versões</a>
+    </nav>
+    <a class="top__dl" href="#baixar">JOGAR</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO: a tela inicial do jogo ===== -->
+<section class="hero" id="topo" aria-labelledby="titulo">
+  <img class="hero__world" src="assets/scene-night.webp" alt="" width="1080" height="850" fetchpriority="high" decoding="async">
+  <div class="hero__veil" aria-hidden="true"></div>
+  <div class="hero__stars" aria-hidden="true"></div>
+  <span class="spark s1" aria-hidden="true"></span><span class="spark s2" aria-hidden="true"></span><span class="spark s3" aria-hidden="true"></span><span class="spark s4" aria-hidden="true"></span>
+  <canvas id="fx" class="hero__fx" aria-hidden="true"></canvas>
+
+  <div class="menu">
+    <h1 class="logo" id="titulo">
+      <canvas id="logoCv" aria-hidden="true"></canvas>
+      <span class="sr">Tiago Surfers</span>
+    </h1>
+    <canvas id="verCv" class="platecv" role="img" aria-label="Tiago Surfers para iPhone"></canvas>
+
+    <div class="stage" id="stage">
+      <i class="stage__anchor" id="stageAnchor" aria-hidden="true"></i>
+      <div class="dancer dancer--andre" role="img" aria-label="Andre, o amigo magro de óculos, dançando"></div>
+      <div class="dancer dancer--tiago" role="img" aria-label="Tiago dançando"></div>
+    </div>
+
+    <!-- botão principal: o "INICIAR JOGO" do menu, aqui com a mesma geometria e pulsação -->
+    <div class="dl" id="baixar">
+      <div id="dlBox" class="dl__box" aria-live="polite">
+        <a class="btn3d btn3d--hot ios-launch" href="jogo.html">
+          <span class="btn3d__in">JOGAR AGORA</span>
+        </a>
+        <p class="hint">Abra o jogo no Safari. Depois, use Compartilhar → Adicionar à Tela de Início para criar seu ícone.</p>
+      </div>
+    </div>
+      <noscript><p class="msg">Ative o JavaScript para usar todos os recursos do site.</p></noscript>
+
+    <div class="navrow">
+      <a class="nav3d nav3d--orange" href="#instalar"><span class="nav3d__in"><i class="bdg bdg--amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM10 18h4" fill="none" stroke="#2a0f3a" stroke-width="2.4" stroke-linecap="round"/></svg></i><span>COMO INSTALAR</span></span></a>
+      <a class="nav3d nav3d--teal" href="#versoes"><span class="nav3d__in"><i class="bdg bdg--teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 2.5-5.8M4 4v4h4" fill="none" stroke="#2a0f3a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>VERSÕES</span></span></a>
+    </div>
+    <p class="tag-line">Corrida infinita nos trilhos. Desvie dos trens, colete calabresas e desbloqueie <strong>16 Tiagos</strong>.</p>
+  </div>
+  <div class="haz haz--base" aria-hidden="true"></div>
+</section>
+
+<!-- ===== O JOGO ===== -->
+<section class="blk" id="sobre" aria-labelledby="h-sobre">
+  <div class="wrap">
+    <h2 class="tbar rv" id="h-sobre"><span class="tbar__in"><span class="tbar__t"><b data-t="O JOGO">O JOGO</b></span></span></h2>
+    <div class="grid4">
+      <article class="card rv" style="--ac:#ff8f3a"><div class="card__f"><div class="sech"><b></b><span>NOS TRILHOS</span><b></b></div>
+        <i class="bdg bdg--amber"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 9 4M21 20 15 4M12 20V4M5 14h14M7 9h10" fill="none" stroke="#2a0f3a" stroke-width="2.4" stroke-linecap="round"/></svg></i>
+        <h3>Corra, pule, deslize</h3>
+        <p>Três pistas, trens vindo de frente, barreiras e rampas. Use o skate e não deixe o Andre te alcançar.</p></div></article>
+      <article class="card rv" style="--ac:#59e0d0"><div class="card__f"><div class="sech"><b></b><span>BUFFS</span><b></b></div>
+        <i class="bdg bdg--teal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-12h-6z" fill="#2a0f3a"/></svg></i>
+        <h3>Power-ups e buffs</h3>
+        <p>Ímã, super pulo e skate pelo caminho. A cada fase você escolhe um buff, e cada Tiago traz um bônus (e às vezes uma penalidade).</p></div></article>
+      <article class="card rv" style="--ac:#b48cff"><div class="card__f"><div class="sech"><b></b><span>ONLINE</span><b></b></div>
+        <i class="bdg bdg--lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#2a0f3a" stroke-width="2.4"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="#2a0f3a" stroke-width="2"/></svg></i>
+        <h3>Ranking e PVP</h3>
+        <p>Entre numa sala com um código, compare recordes com os amigos (até 20 por sala) e desafie alguém para uma partida PVP.</p></div></article>
+      <article class="card rv" style="--ac:#ffb21f"><div class="card__f"><div class="sech"><b></b><span>COLEÇÃO</span><b></b></div>
+        <i class="bdg bdg--gold"><img src="assets/calabresa.svg" alt="" width="22" height="22"></i>
+        <h3>Colecione tudo</h3>
+        <p>Junte calabresas, compre skins, monte o seu “Meu Tiago” e conquiste broches. Modos Normal, No Coin e Treinamento.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PERSONAGENS ===== -->
+<section class="blk blk--alt" id="personagens" aria-labelledby="h-pers">
+  <div class="wrap">
+    <h2 class="tbar rv" id="h-pers"><span class="tbar__in"><span class="tbar__t"><b data-t="SKINS">SKINS</b></span></span></h2>
+    <p class="sub rv">16 Tiagos com visual e habilidades próprias, na mesma ordem da loja do jogo: por raridade.</p>
+    <ul class="skins rv">
+        <li class="sk sk--comum"><i class="line"></i><img src="assets/skins/sk0.webp" alt="Tiago Clássico" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Clássico</span><span class="sk__r">COMUM</span></li>
+        <li class="sk sk--comum"><i class="line"></i><img src="assets/skins/sk2.webp" alt="Tiago Pizzaiolo" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Pizzaiolo</span><span class="sk__r">COMUM</span></li>
+        <li class="sk sk--comum"><i class="line"></i><img src="assets/skins/sk3.webp" alt="Tiago Super" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Super</span><span class="sk__r">COMUM</span></li>
+        <li class="sk sk--comum"><i class="line"></i><img src="assets/skins/sk4.webp" alt="Tiago Rei" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Rei</span><span class="sk__r">COMUM</span></li>
+        <li class="sk sk--comum"><i class="line"></i><img src="assets/skins/sk12.webp" alt="Tiago Motoboy" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Motoboy</span><span class="sk__r">COMUM</span></li>
+        <li class="sk sk--raro"><i class="line"></i><img src="assets/skins/sk1.webp" alt="Tiago Ninja" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Ninja</span><span class="sk__r">RARO</span></li>
+        <li class="sk sk--raro"><i class="line"></i><img src="assets/skins/sk5.webp" alt="Tiago Astronauta" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Astronauta</span><span class="sk__r">RARO</span></li>
+        <li class="sk sk--raro"><i class="line"></i><img src="assets/skins/sk6.webp" alt="Tiago Neon" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Neon</span><span class="sk__r">RARO</span></li>
+        <li class="sk sk--raro"><i class="line"></i><img src="assets/skins/sk9.webp" alt="Tiago T-Rex" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">T-Rex</span><span class="sk__r">RARO</span></li>
+        <li class="sk sk--lendario"><i class="line"></i><img src="assets/skins/sk7.webp" alt="Tiago Dourado" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Dourado</span><span class="sk__r">LENDÁRIO</span></li>
+        <li class="sk sk--lendario"><i class="line"></i><img src="assets/skins/sk8.webp" alt="Tiago Chapado" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Chapado</span><span class="sk__r">LENDÁRIO</span></li>
+        <li class="sk sk--lendario"><i class="line"></i><img src="assets/skins/sk13.webp" alt="Tiago Vampiro" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Vampiro</span><span class="sk__r">LENDÁRIO</span></li>
+        <li class="sk sk--lendario"><i class="line"></i><img src="assets/skins/sk15.webp" alt="Tiago Estressado" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Estressado</span><span class="sk__r">LENDÁRIO</span></li>
+        <li class="sk sk--pika"><i class="line"></i><img src="assets/skins/sk10.webp" alt="Tiago Buffado" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Buffado</span><span class="sk__r">PIKA</span></li>
+        <li class="sk sk--pika"><i class="line"></i><img src="assets/skins/sk11.webp" alt="Tiago Magro" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Magro</span><span class="sk__r">PIKA</span></li>
+        <li class="sk sk--pika"><i class="line"></i><img src="assets/skins/sk14.webp" alt="Tiago Monge" width="110" height="207" loading="lazy" decoding="async"><span class="sk__n">Monge</span><span class="sk__r">PIKA</span></li>
+    </ul>
+    <ul class="legend rv" aria-label="Raridades">
+      <li class="lg lg--comum">COMUM</li><li class="lg lg--raro">RARO</li><li class="lg lg--lendario">LENDÁRIO</li><li class="lg lg--pika">PIKA</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== INSTALAR ===== -->
+<section class="blk" id="instalar" aria-labelledby="h-inst">
+  <div class="wrap">
+    <h2 class="tbar rv" id="h-inst"><span class="tbar__in"><span class="tbar__t"><b data-t="INSTALAR NO IPHONE">INSTALAR NO IPHONE</b></span></span></h2>
+    <ol class="steps">
+      <li class="card rv" style="--ac:#ff8f3a"><div class="card__f"><div class="step"><span class="num">1</span><div><h3>Abra no Safari</h3><p>Entre neste site usando o <strong>Safari</strong> do iPhone e toque em <strong>JOGAR AGORA</strong>.</p></div></div></div></li>
+      <li class="card rv" style="--ac:#b48cff"><div class="card__f"><div class="step"><span class="num">2</span><div><h3>Abra Compartilhar</h3><p>Na página do jogo, toque no botão <strong>Compartilhar</strong> do Safari.</p></div></div></div></li>
+      <li class="card rv" style="--ac:#59e0d0"><div class="card__f"><div class="step"><span class="num">3</span><div><h3>Adicione à Tela de Início</h3><p>Escolha <strong>Adicionar à Tela de Início</strong> e confirme. O ícone do Tiago Surfers aparecerá na tela do iPhone.</p></div></div></div></li>
+    </ol>
+    <p class="note rv">A confirmação é feita pelo próprio iPhone. Depois do primeiro carregamento, o jogo poderá abrir usando os arquivos armazenados no aparelho. Recursos online, como ranking e PVP, precisam de internet.</p>
+  </div>
+</section>
+
+<!-- ===== VERSÕES ===== -->
+<section class="blk blk--alt" id="versoes" aria-labelledby="h-ver">
+  <div class="wrap wrap--n">
+    <h2 class="tbar rv" id="h-ver"><span class="tbar__in"><span class="tbar__t"><b data-t="ATUALIZAÇÕES">ATUALIZAÇÕES</b></span></span></h2>
+    <div class="history">
+      <p class="msg msg--soft">O site verifica e disponibiliza automaticamente a versão mais recente do jogo quando há conexão com a internet.</p>
+      <p class="msg msg--soft" id="updateStatus" aria-live="polite">Verificando atualização do jogo…</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="haz haz--base" aria-hidden="true"></div>
+  <div class="wrap foot__in">
+    <img src="assets/icon-192.png" alt="" width="56" height="56">
+    <div>
+      <strong class="foot__t">TIAGO SURFERS</strong>
+      <p>Tiago Surfers para iPhone. Jogue direto pelo Safari ou pela Tela de Início.</p>
+      <p><a href="jogo.html">Abrir o jogo</a> · <a href="https://github.com/Kaka202l/Tiago-Surfers">Projeto no GitHub</a></p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="fx.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

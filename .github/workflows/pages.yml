@@ -1,0 +1,105 @@
+name: Atualizar jogo e publicar iOS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Baixar site iOS
+        uses: actions/checkout@v4
+
+      - name: Baixar projeto principal do jogo
+        uses: actions/checkout@v4
+        with:
+          repository: Kaka202l/Tiago-Surfers
+          ref: main
+          path: game-src
+
+      - name: Configurar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Gerar jogo em HTML único
+        run: |
+          cd game-src
+          node tools/build-single.mjs
+          cd ..
+          cp game-src/dist/Tiago_Surfers.html jogo.html
+
+      - name: Adaptar jogo para o endereço iOS e PWA
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("jogo.html")
+          s = p.read_text()
+
+          s = s.replace(
+              "https://kaka202l.github.io/Tiago-Surfers-Download/",
+              "https://kaka202l.github.io/Tiago-Surfers-iOS/"
+          )
+
+          pwa = '''
+          <link rel="manifest" href="./manifest.webmanifest">
+          <meta name="theme-color" content="#0e0820">
+          <meta name="apple-mobile-web-app-capable" content="yes">
+          <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+          <meta name="apple-mobile-web-app-title" content="Tiago Surfers">
+          <link rel="apple-touch-icon" href="./assets/icon.png">
+          <script>
+          if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+              navigator.serviceWorker.register("./sw.js")
+                .then(registration => registration.update())
+                .catch(error => console.warn("Service Worker:", error));
+            });
+          }
+          </script>
+          '''
+
+          if "</head>" not in s:
+              raise SystemExit("Não encontrei </head> no HTML gerado.")
+
+          s = s.replace("</head>", pwa + "\n</head>", 1)
+          p.write_text(s)
+          print("Jogo iOS preparado:", len(s), "caracteres")
+          PY
+
+      - name: Montar site
+        run: |
+          mkdir -p _site
+          cp index.html style.css app.js fx.js sw.js manifest.webmanifest jogo.html _site/
+          cp -r assets _site/assets
+          touch _site/.nojekyll
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Enviar artefato
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

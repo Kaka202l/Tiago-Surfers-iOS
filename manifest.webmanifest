@@ -1,0 +1,27 @@
+{
+  "id": "./jogo.html",
+  "name": "Tiago Surfers",
+  "short_name": "Tiago Surfers",
+  "description": "Tiago Surfers para iPhone",
+  "lang": "pt-BR",
+  "start_url": "./jogo.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0820",
+  "theme_color": "#0e0820",
+  "icons": [
+    {
+      "src": "assets/icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
