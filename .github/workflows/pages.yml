@@ -19,6 +19,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -27,12 +28,13 @@ jobs:
       - name: Baixar site iOS
         uses: actions/checkout@v4
 
-      - name: Baixar projeto principal do jogo
+      - name: Baixar projeto principal privado
         uses: actions/checkout@v4
         with:
           repository: Kaka202l/Tiago-Surfers
           ref: main
           path: game-src
+          token: ${{ secrets.GAME_REPO_TOKEN }}
 
       - name: Configurar Node
         uses: actions/setup-node@v4
@@ -46,7 +48,7 @@ jobs:
           cd ..
           cp game-src/dist/Tiago_Surfers.html jogo.html
 
-      - name: Adaptar jogo para o endereço iOS e PWA
+      - name: Adaptar jogo para iOS e PWA
         run: |
           python3 - <<'PY'
           from pathlib import Path
